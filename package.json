@@ -1,0 +1,29 @@
+{
+  "name": "maestro-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto prático da aula de automação mobile Android com Maestro (app Wikipedia)",
+  "scripts": {
+    "check": "./scripts/check-env.sh",
+    "install-app": "./scripts/install-app.sh",
+    "studio": "maestro studio",
+    "hierarchy": "maestro hierarchy",
+
+    "flow:00": "./scripts/run.sh flows/00_hello_maestro.yaml",
+    "flow:01": "./scripts/run.sh flows/01_abrir_app.yaml",
+    "flow:02": "./scripts/run.sh flows/02_buscar_artigo.yaml",
+    "flow:03": "./scripts/run.sh flows/03_scroll_e_evidencia.yaml",
+
+    "test": "mkdir -p reports && ./scripts/run.sh flows/ --format junit --output reports/junit.xml",
+    "smoke": "./scripts/run.sh flows/ --include-tags smoke",
+    "report": "mkdir -p reports && ./scripts/run.sh flows/ --format html --output reports/report.html && echo 'Abra: reports/report.html'",
+
+    "desafio": "./scripts/run.sh flows/desafio/solucao/desafio_solucao.yaml",
+    "desafio:kotlin": "./scripts/run.sh -e TERMO=Kotlin flows/desafio/solucao/desafio_solucao.yaml",
+    "erro": "./scripts/run.sh flows/extras/90_erro_proposital.yaml || echo '\nFalhou de propósito: veja acima qual passo quebrou.'",
+    "extras": "./scripts/run.sh flows/extras/91_condicional_e_repeat.yaml flows/extras/92_dados_com_javascript.yaml flows/extras/93_copiar_texto.yaml",
+
+    "reset-driver": "./scripts/reset-driver.sh",
+    "clean": "rm -rf evidencias reports"
+  }
+}

@@ -1,0 +1,21 @@
+# Saídas do Maestro (prints, logs, relatórios)
+evidencias/
+reports/
+*.png
+!docs/**/*.png
+
+# APKs e samples baixados (pesados: não vão para o git)
+app/*.apk
+app/*.zip
+app/samples/
+*.apk
+*.app
+*.ipa
+
+# Sistema / editor
+.DS_Store
+.idea/
+*.swp
+
+# Node
+node_modules/

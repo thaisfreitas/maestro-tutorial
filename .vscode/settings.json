@@ -1,0 +1,13 @@
+{
+  "editor.fontSize": 18,
+  "terminal.integrated.fontSize": 18,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.trimTrailingWhitespace": true,
+  "yaml.validate": true,
+  "files.exclude": {
+    "evidencias": true,
+    "reports": true,
+    "app/samples": true
+  }
+}
