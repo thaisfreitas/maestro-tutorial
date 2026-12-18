@@ -1,0 +1,40 @@
+# DESAFIO (solução): não mostre antes do tempo!
+# Enunciado: buscar "Python", abrir o artigo da linguagem de programação,
+# ir até a seção "History" e tirar um print.
+# Extra: parametrizar o termo com variável de ambiente:
+#   maestro test -e TERMO="Kotlin" flows/desafio/solucao/desafio_solucao.yaml
+appId: org.wikipedia
+name: "04 - Desafio (solução)"
+tags:
+  - desafio
+env:
+  TERMO: "Python"        # valor padrão se ninguém passar -e
+---
+- runFlow: ../../subflows/abrir_app_limpo.yaml
+
+- tapOn: "Search"
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+- tapOn: "Search Wikipedia"
+- inputText: ${TERMO}
+- hideKeyboard
+- assertVisible: ".*programming language.*"
+- tapOn: ".*programming language.*"
+
+# Sumário do artigo -> seção "History"
+- tapOn: "Contents"
+- scrollUntilVisible:
+    element:
+      id: "org.wikipedia:id/page_toc_item_text"
+      text: "History"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "org.wikipedia:id/page_toc_item_text"
+    text: "History"
+- assertVisible:
+    id: "History"
+- takeScreenshot: desafio_${TERMO}

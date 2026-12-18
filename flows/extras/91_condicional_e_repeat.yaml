@@ -1,0 +1,35 @@
+# EXTRA (Próximos passos): condicionais, repetição e asserções negativas.
+#   maestro test flows/extras/91_condicional_e_repeat.yaml
+appId: org.wikipedia
+name: "91 - Condicional e repeat"
+tags:
+  - extras
+---
+- runFlow: ../subflows/abrir_app_limpo.yaml
+- tapOn: "Search"
+
+# runFlow + when: só executa se a condição for verdadeira
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+    label: Fecha o aviso de busca, se aparecer
+
+- tapOn: "Search Wikipedia"
+- inputText: "Maestro"
+
+# eraseText apaga caracteres do campo com foco
+- eraseText: 20
+- inputText: "Kotlin"
+- hideKeyboard
+- assertVisible: ".*programming language.*"
+
+# assertNotVisible: garante que algo NÃO está na tela
+- assertNotVisible: "Country in South America"
+
+# repeat com times: executa N vezes
+- repeat:
+    times: 2
+    commands:
+      - back

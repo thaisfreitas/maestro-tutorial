@@ -9,6 +9,7 @@ app/*.apk
 app/*.zip
 app/samples/
 *.apk
+*.zip
 *.app
 *.ipa
 

@@ -1,0 +1,28 @@
+# EXERCÍCIO 2 (solução): teste negativo.
+# Enunciado em docs/exercicios.md. Não mostre antes do tempo!
+#   maestro test flows/exercicios/solucoes/ex02_busca_sem_resultado.yaml
+appId: org.wikipedia
+name: "Ex02 - Busca sem resultado"
+tags:
+  - exercicio
+---
+- runFlow: ../../subflows/abrir_app_limpo.yaml
+- tapOn: "Search"
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+- tapOn: "Search Wikipedia"
+- inputText: "qwzxqwzxqwzx"
+- hideKeyboard
+
+# O caminho infeliz também é requisito: o app avisa que não achou nada
+- assertVisible: "No results"
+
+# "Clear query" é a content-description do X do campo de busca
+- tapOn: "Clear query"
+
+# Asserção negativa: a mensagem sumiu junto com o termo.
+# (Não valide que "qwzxqwzxqwzx" sumiu: ele continua na lista de buscas recentes!)
+- assertNotVisible: "No results"

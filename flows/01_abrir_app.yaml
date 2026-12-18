@@ -1,0 +1,31 @@
+# Fluxo 1: abrir o app e passar pelo onboarding
+# Comandos novos: launchApp (clearState), extendedWaitUntil, repeat, tapOn (optional), assertVisible
+appId: org.wikipedia
+name: "01 - Abrir o app"
+tags:
+  - smoke
+  - onboarding
+---
+# Abre o app "zerado" (como se tivesse acabado de instalar)
+- launchApp:
+    clearState: true
+
+# Espera a primeira tela carregar (até 15 s), útil em máquinas mais lentas
+- extendedWaitUntil:
+    visible: "Forward"
+    timeout: 15000
+
+# Telas de boas-vindas: toca em "Forward" enquanto ele aparecer
+- repeat:
+    while:
+      visible: "Forward"
+    commands:
+      - tapOn: "Forward"
+
+# Algumas versões mostram "Skip". optional: true = se não aparecer, segue em frente
+- tapOn:
+    text: "Skip"
+    optional: true
+
+# É aqui que vira TESTE: garante que chegamos na tela inicial (aba "Search" na barra de baixo)
+- assertVisible: "Search"

@@ -1,0 +1,28 @@
+# EXERCÍCIO 3 (solução): o mesmo teste com vários dados (data-driven).
+# Reaproveita o subfluxo com parâmetros, um runFlow por massa de dados.
+#   maestro test flows/exercicios/solucoes/ex03_varios_termos.yaml
+appId: org.wikipedia
+name: "Ex03 - Vários termos"
+tags:
+  - exercicio
+---
+- runFlow: ../../subflows/abrir_app_limpo.yaml
+
+- runFlow:
+    file: ../../subflows/buscar_e_abrir_artigo.yaml
+    env:
+      TERMO: "Brazil"
+      RESULTADO: "Country in South America"
+
+# Volta até a tela inicial (aba "Search" na barra de baixo), seja quantas telas forem
+- repeat:
+    while:
+      notVisible: "Search"
+    commands:
+      - back
+
+- runFlow:
+    file: ../../subflows/buscar_e_abrir_artigo.yaml
+    env:
+      TERMO: "Python"
+      RESULTADO: "programming language"

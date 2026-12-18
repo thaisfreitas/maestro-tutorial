@@ -1,0 +1,19 @@
+# Subfluxo reutilizável: abre o app limpo e passa pelo onboarding.
+# Fica em subflows/ para NÃO ser executado sozinho por "maestro test flows/"
+appId: org.wikipedia
+---
+- launchApp:
+    clearState: true
+# Espera a primeira tela carregar (até 15 s), útil em máquinas mais lentas
+- extendedWaitUntil:
+    visible: "Forward"
+    timeout: 15000
+- repeat:
+    while:
+      visible: "Forward"
+    commands:
+      - tapOn: "Forward"
+- tapOn:
+    text: "Skip"
+    optional: true
+- assertVisible: "Search"

@@ -1,0 +1,26 @@
+# EXTRA (Próximos passos): lógica com JavaScript.
+# runScript executa um .js; o que ele grava em "output" vira variável no fluxo.
+#   maestro test flows/extras/92_dados_com_javascript.yaml
+appId: org.wikipedia
+name: "92 - Dados com JavaScript"
+tags:
+  - extras
+---
+- runFlow: ../subflows/abrir_app_limpo.yaml
+- tapOn: "Search"
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+- tapOn: "Search Wikipedia"
+
+# Sorteia um país da lista em ../scripts/sortear_pais.js
+- runScript: ../scripts/sortear_pais.js
+- inputText: ${output.pais}
+- hideKeyboard
+
+# evalScript: JavaScript inline, ótimo para logar valores
+- evalScript: "${console.log('País sorteado = ' + output.pais)}"
+
+- assertVisible: ".*${output.pais}.*"

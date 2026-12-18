@@ -1,0 +1,46 @@
+# Fluxo 3: navegar até uma seção do artigo e tirar print
+# Comandos novos: runFlow (subfluxo com parâmetros), scrollUntilVisible,
+#                 seletor combinado (id + text), takeScreenshot, scroll, back
+
+appId: org.wikipedia
+name: "03 - Scroll e evidência"
+tags:
+  - regression
+  - busca
+---
+# Reaproveita os passos de abrir o app (DRY!)
+- runFlow: subflows/abrir_app_limpo.yaml
+
+# Busca parametrizada: o subfluxo recebe o termo e a descrição do resultado
+- runFlow:
+    file: subflows/buscar_e_abrir_artigo.yaml
+    env:
+      TERMO: "Brazil"
+      RESULTADO: "Country in South America"
+
+# Abre o sumário do artigo (botão "Contents" na barra de baixo)
+- tapOn: "Contents"
+
+# Rola a lista do sumário até "Geography" aparecer (máx. 20 s).
+# id + text juntos = "o item do sumário cujo texto é Geography"
+# (o título dentro do artigo também se chama "Geography"!)
+- scrollUntilVisible:
+    element:
+      id: "org.wikipedia:id/page_toc_item_text"
+      text: "Geography"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "org.wikipedia:id/page_toc_item_text"
+    text: "Geography"
+
+# O app pula para a seção: o título dela está na tela
+- assertVisible:
+    id: "Geography"
+
+# Evidência: salva brasil_geografia.png (veja onde no README)
+- takeScreenshot: brasil_geografia
+
+# scroll simples (uma rolagem de tela) e volta
+- scroll
+- back

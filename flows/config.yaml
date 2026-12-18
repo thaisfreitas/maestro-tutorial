@@ -1,0 +1,18 @@
+# Configuração do workspace do Maestro.
+# Quando rodamos "maestro test flows/", o Maestro lê este arquivo primeiro.
+#
+# flows: quais arquivos são considerados testes.
+#   "*" = só os .yaml do nível de cima desta pasta.
+#   Por isso subflows/, extras/ e desafio/ NÃO rodam sozinhos.
+flows:
+  - "*"
+
+# Ordem de execução: do mais simples ao mais completo.
+# Os nomes são os "name:" definidos no topo de cada fluxo.
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "00 - Hello Maestro"
+    - "01 - Abrir o app"
+    - "02 - Buscar artigo"
+    - "03 - Scroll e evidência"

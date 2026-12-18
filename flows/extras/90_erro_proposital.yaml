@@ -1,0 +1,12 @@
+# EXTRA (Bloco 4): erro de propósito para mostrar como o Maestro reporta falhas.
+# Ele espera alguns segundos (espera automática), falha e mostra QUAL passo quebrou.
+# Os prints e logs da falha ficam em ~/.maestro/tests/<data-hora>/
+#   maestro test flows/extras/90_erro_proposital.yaml
+appId: org.wikipedia
+name: "90 - Erro proposital"
+tags:
+  - demo-falha
+---
+- runFlow: ../subflows/abrir_app_limpo.yaml
+# O app está em inglês: "Pesquisar" não existe na tela -> o teste FALHA
+- assertVisible: "Pesquisar"

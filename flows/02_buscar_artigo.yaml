@@ -1,0 +1,48 @@
+# Fluxo 2: buscar um artigo
+# Comandos novos: runFlow com when, inputText, hideKeyboard, assertVisible com regex
+appId: org.wikipedia
+name: "02 - Buscar artigo"
+tags:
+  - smoke
+  - busca
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Forward"
+    timeout: 15000
+- repeat:
+    while:
+      visible: "Forward"
+    commands:
+      - tapOn: "Forward"
+- tapOn:
+    text: "Skip"
+    optional: true
+
+# Abre a aba de busca
+- tapOn: "Search"
+
+# Às vezes aparece um aviso "A Faster way to Search": se aparecer, fecha
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+
+# Toca no campo (para dar foco) e digita o termo
+- tapOn: "Search Wikipedia"
+- inputText: "Brazil"
+- hideKeyboard
+
+# O texto aceita expressão regular: ".*" = "qualquer coisa"
+- assertVisible: ".*South America.*"
+
+# Existem vários "Brazil" na tela (o campo de busca também!).
+# Por isso tocamos na descrição, que é única
+- tapOn: "Country in South America"
+
+# Oráculo: estamos na tela do artigo (a barra do artigo tem o botão "Contents").
+# Cuidado com falso positivo: um assertVisible: "Brazil" passaria mesmo SEM abrir
+# o artigo, porque o termo digitado continua no campo de busca!
+- assertVisible: "Contents"

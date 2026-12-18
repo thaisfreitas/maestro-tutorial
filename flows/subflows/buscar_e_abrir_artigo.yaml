@@ -1,0 +1,22 @@
+# Subfluxo reutilizável: busca um termo e abre o resultado.
+# Recebe parâmetros (variáveis) de quem chama:
+#   - runFlow:
+#       file: subflows/buscar_e_abrir_artigo.yaml
+#       env:
+#         TERMO: "Brazil"
+#         RESULTADO: "Country in South America"
+appId: org.wikipedia
+---
+- tapOn: "Search"
+- runFlow:
+    when:
+      visible: "A Faster way to Search"
+    commands:
+      - tapOn: "Close"
+- tapOn: "Search Wikipedia"
+- inputText: ${TERMO}
+- hideKeyboard
+- assertVisible: ".*${RESULTADO}.*"
+- tapOn: ".*${RESULTADO}.*"
+# Garante que o artigo abriu (barra do artigo com o botão "Contents")
+- assertVisible: "Contents"

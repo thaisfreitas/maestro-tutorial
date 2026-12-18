@@ -1,0 +1,8 @@
+# Fluxo 0: o menor teste possível (Bloco 4, primeira coisa digitada ao vivo)
+# Duas partes separadas por "---": em cima a configuração, embaixo os passos.
+appId: org.wikipedia
+name: "00 - Hello Maestro"
+tags:
+  - smoke
+---
+- launchApp

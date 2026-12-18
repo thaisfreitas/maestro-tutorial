@@ -83,8 +83,16 @@ A pasta `samples` traz `wikipedia.apk` e `sample.apk`: são o mesmo app. O `adb 
 ## 5. Editor
 VS Code (code.visualstudio.com) ou outro. Extensão recomendada: **YAML** (Red Hat).
 
+## 6. Projeto da aula
+Baixe o projeto com os fluxos prontos: **[link do repositório da turma]** (`git clone` ou **Download ZIP**) e, com o emulador ligado:
+```bash
+cd maestro-tutorial
+maestro test flows/01_abrir_app.yaml
+```
+✔ **Conferir:** o app abre sozinho, passa pelas telas de boas-vindas e o terminal termina com `[Passed] 01 - Abrir o app`. Se isso funcionou, seu ambiente está 100% pronto. (Tem Node.js? `npm run check` confere os passos 1 a 4 de uma vez.)
+
 ## ✓ Teste final: mande o print no grupo
-Num terminal **novo**, com o emulador ligado:
+Num terminal **novo**, com o emulador ligado (mande também o print do `[Passed]` do passo 6):
 ```bash
 java -version
 adb --version
